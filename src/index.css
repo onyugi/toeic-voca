@@ -1,0 +1,35 @@
+@import "tailwindcss";
+
+/* 학습 플랫폼용 색상·폰트 정의 */
+@theme {
+  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --color-brand-50: #eff6ff;
+  --color-brand-100: #dbeafe;
+  --color-brand-200: #bfdbfe;
+  --color-brand-500: #3b82f6;
+  --color-brand-600: #2563eb;
+  --color-brand-700: #1d4ed8;
+  --color-brand-800: #1e40af;
+  --color-ink: #0f172a;
+  --color-muted: #64748b;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--font-sans);
+  color: var(--color-ink);
+  /* 흰색 기본 + 아주 옅은 파란 그라데이션으로 분위기만 더함 */
+  background:
+    radial-gradient(ellipse 80% 50% at 50% -20%, #dbeafe 0%, transparent 55%),
+    #ffffff;
+  -webkit-font-smoothing: antialiased;
+}
+
+#root {
+  min-height: 100vh;
+}
