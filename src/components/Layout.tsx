@@ -1,5 +1,6 @@
 import { Link, NavLink, useLocation } from 'react-router-dom'
-import type { ReactNode } from 'react'
+import { useState, type ReactNode } from 'react'
+import { useAuth } from '../context/AuthContext'
 
 interface LayoutProps {
   children: ReactNode
@@ -8,6 +9,8 @@ interface LayoutProps {
 /** 공통 상단 네비게이션과 페이지 래퍼 */
 export function Layout({ children }: LayoutProps) {
   const { pathname } = useLocation()
+  const { user, signOut } = useAuth()
+  const [signingOut, setSigningOut] = useState(false)
   const studyActive = pathname.includes('/study')
   const wordbooksActive =
     pathname.startsWith('/wordbooks') && !studyActive
@@ -26,17 +29,33 @@ export function Layout({ children }: LayoutProps) {
         <Link to="/" className="text-lg font-extrabold tracking-tight text-brand-700">
           TOEIC VOCABULARY
         </Link>
-        <nav className="flex items-center gap-1">
-          <NavLink to="/" end className={({ isActive }) => linkClass(isActive)}>
-            홈
-          </NavLink>
-          <Link to="/wordbooks" className={linkClass(wordbooksActive)}>
-            단어장
-          </Link>
-          <Link to="/study" className={linkClass(studyActive)}>
-            학습
-          </Link>
-        </nav>
+        <div className="flex flex-wrap items-center gap-2">
+          <nav className="flex items-center gap-1">
+            <NavLink to="/" end className={({ isActive }) => linkClass(isActive)}>
+              홈
+            </NavLink>
+            <Link to="/wordbooks" className={linkClass(wordbooksActive)}>
+              단어장
+            </Link>
+            <Link to="/study" className={linkClass(studyActive)}>
+              학습
+            </Link>
+          </nav>
+          <span className="max-w-40 truncate text-xs text-muted sm:max-w-56 sm:text-sm">
+            {user?.email}
+          </span>
+          <button
+            type="button"
+            disabled={signingOut}
+            onClick={() => {
+              setSigningOut(true)
+              void signOut().finally(() => setSigningOut(false))
+            }}
+            className="rounded-lg border border-slate-200 px-3 py-2 text-sm font-semibold text-muted transition hover:bg-slate-50 disabled:opacity-60"
+          >
+            로그아웃
+          </button>
+        </div>
       </header>
       <main className="flex flex-1 flex-col">{children}</main>
     </div>

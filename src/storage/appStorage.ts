@@ -27,6 +27,9 @@ const KEYS = {
   legacyProgress: 'toeic-voca-progress',
 } as const
 
+/** 앱이 실제로 쓰는 localStorage 키. 백업은 이 목록만 읽는다. */
+export const APP_STORAGE_KEYS = KEYS
+
 function readJson<T>(key: string, fallback: T): T {
   try {
     const raw = localStorage.getItem(key)
